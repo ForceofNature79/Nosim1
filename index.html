@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Nosim Medical Centre - Compassionate Oncology Care in Kenya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --white: #FFFFFF;
+            --white-soft: #FCFCFC;
+            --deep-red: #BE1E2D;
+            --warm-sand: #C49A6C;
+            --red-light: #D43B48;
+            --sand-light: #D4AF8A;
+            --red-soft: rgba(190, 30, 45, 0.08);
+            --sand-soft: rgba(196, 154, 108, 0.08);
+            --text-dark: #1A1A1A;
+            --text-medium: #4A4A4A;
+            --text-light: #8A8A8A;
+            --border-color: #E8E8E8;
+            --border-soft: #F0F0F0;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            --card-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --border-radius-sm: 8px;
+            --border-radius: 16px;
+            --border-radius-lg: 24px;
+            --section-spacing: 80px;
+            --card-padding: 28px;
+            --ai-purple: #7C3AED;
+            --ai-purple-light: #EDE9FE;
+            --ai-purple-soft: rgba(124, 58, 237, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--text-medium);
+            line-height: 1.7;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Merriweather', serif;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        p {
+            color: var(--text-medium);
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        section {
+            padding: var(--section-spacing) 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-title h2 {
+            margin-bottom: 12px;
+        }
+        .section-title h2:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--deep-red), var(--warm-sand));
+            margin: 16px auto 0;
+            border-radius: 3px;
+        }
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 24px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--deep-red), var(--warm-sand));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        .logo-text h1 {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+        .logo-text p {
+            font-size: 0.7rem;
+            margin-bottom: 0;
+            color: var(--deep-red);
+            font-weight: 500;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            border-radius: var(--border-radius-sm);
+            transition: all 0.3s ease;
+        }
+        .menu-toggle:hover {
+            background: var(--red-soft);
+        }
+        .menu-toggle span {
+            width: 22px;
+            height: 2px;
+            background: var(--text-dark);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .nav-dropdown {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 320px;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: right 0.3s ease;
+            padding: 90px 20px 40px;
+            overflow-y: auto;
+        }
+        .nav-dropdown.active {
+            right: 0;
+        }
+        .nav-dropdown ul {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+        .nav-dropdown li {
+            margin-bottom: 4px;
+        }
+        .nav-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            border-radius: var(--border-radius-sm);
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+        .nav-dropdown a i {
+            width: 22px;
+            color: var(--deep-red);
+            font-size: 1rem;
+        }
+        .nav-dropdown a:hover {
+            background: var(--red-soft);
+            color: var(--deep-red);
+        }
+        .nav-dropdown a.active {
+            background: var(--deep-red);
+            color: white;
+        }
+        .nav-dropdown a.active i {
+            color: white;
+        }
+
+        .dropdown-contact {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        .dropdown-contact a {
+            background: var(--deep-red);
+            color: white;
+            justify-content: center;
+        }
+        .dropdown-contact a i {
+            color: white;
+        }
+        .dropdown-contact a:hover {
+            background: var(--red-light);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .page-content {
+            display: none;
+            margin-top: 62px;
+            animation: fadeIn 0.4s ease;
+        }
+        .page-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: var(--border-radius-sm);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: var(--deep-red);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--red-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(190, 30, 45, 0.2);
+        }
+        .btn-secondary {
+            background: var(--warm-sand);
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: var(--sand-light);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--deep-red);
+            color: var(--deep-red);
+        }
+        .btn-outline:hover {
+            background: var(--deep-red);
+            color: white;
+        }
+        .btn-ai {
+            background: var(--ai-purple);
+            color: white;
+            border: none;
+        }
+        .btn-ai:hover {
+            background: #6D28D9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.2);
+        }
+        .btn-ai-outline {
+            background: transparent;
+            border: 2px solid var(--ai-purple);
+            color: var(--ai-purple);
+        }
+        .btn-ai-outline:hover {
+            background: var(--ai-purple);
+            color: white;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 100px 0 60px;
+            background: var(--white);
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 {
+            background: linear-gradient(135deg, var(--deep-red), var(--warm-sand));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            margin-bottom: 32px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .slideshow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.35);
+        }
+        .slide.active {
+            opacity: 0.35;
+        }
+
+        /* Cards */
+        .services-grid,
+        .blog-grid,
+        .partners-grid,
+        .specialist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .service-card,
+        .blog-card,
+        .partner-card,
+        .specialist-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: var(--card-padding);
+            transition: all 0.3s ease;
+        }
+        .service-card:hover,
+        .blog-card:hover,
+        .partner-card:hover,
+        .specialist-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--warm-sand);
+        }
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--red-soft);
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .service-icon i {
+            font-size: 1.6rem;
+            color: var(--deep-red);
+        }
+        .service-list {
+            list-style: none;
+            margin-top: 16px;
+        }
+        .service-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+        .service-list li i {
+            color: var(--warm-sand);
+            width: 18px;
+        }
+
+        /* About */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .about-image {
+            background: var(--red-soft);
+            border-radius: var(--border-radius);
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+        }
+        .about-image i {
+            font-size: 5rem;
+            color: var(--deep-red);
+            opacity: 0.5;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 32px 0;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 24px 16px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+        .stat-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--deep-red);
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-red);
+            margin-bottom: 6px;
+        }
+
+        /* AI Chatbot */
+        .ai-chatbot-container {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 998;
+            width: 360px;
+            max-width: 90vw;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            max-height: 520px;
+        }
+        .ai-chatbot-container.active {
+            display: flex;
+        }
+        .ai-chatbot-header {
+            background: linear-gradient(135deg, var(--ai-purple), #6D28D9);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .ai-chatbot-header h3 {
+            color: white;
+            margin: 0;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ai-chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 4px;
+        }
+        .ai-chatbot-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            max-height: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .ai-message {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        .ai-message.user {
+            flex-direction: row-reverse;
+        }
+        .ai-message .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        .ai-message.bot .message-avatar {
+            background: var(--ai-purple);
+        }
+        .ai-message.user .message-avatar {
+            background: var(--deep-red);
+        }
+        .ai-message .message-content {
+            background: var(--white-soft);
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            max-width: 80%;
+            line-height: 1.5;
+            border: 1px solid var(--border-soft);
+        }
+        .ai-message.user .message-content {
+            background: var(--red-soft);
+            border-color: transparent;
+        }
+        .ai-chatbot-input {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-color);
+        }
+        .ai-chatbot-input input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .ai-chatbot-input input:focus {
+            border-color: var(--ai-purple);
+        }
+        .ai-chatbot-input button {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--ai-purple);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .ai-chatbot-input button:hover {
+            background: #6D28D9;
+        }
+        .ai-typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 8px 0;
+        }
+        .ai-typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: var(--ai-purple);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+            opacity: 0.4;
+        }
+        .ai-typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .ai-typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        @keyframes typing {
+            0%,
+            100% {
+                opacity: 0.4;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+        .ai-quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .ai-quick-btn {
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            border: 1px solid var(--ai-purple);
+            color: var(--ai-purple);
+            background: white;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .ai-quick-btn:hover {
+            background: var(--ai-purple);
+            color: white;
+        }
+
+        /* AI Toggle Button */
+        .ai-toggle-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 110px;
+            z-index: 997;
+            width: 56px;
+            height: 56px;
+            background: var(--ai-purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            animation: pulse-ai 2s infinite;
+        }
+        @keyframes pulse-ai {
+            0%,
+            100% {
+                box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(124, 58, 237, 0.5);
+            }
+        }
+        .ai-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+        .ai-toggle-btn .ai-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 20px;
+            height: 20px;
+            background: #EF4444;
+            border-radius: 50%;
+            font-size: 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Journey Guide Modal */
+        .journey-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .journey-modal-overlay.active {
+            display: flex;
+        }
+        .journey-modal {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px 32px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+        .journey-modal .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        .journey-modal h3 {
+            margin-bottom: 8px;
+            color: var(--ai-purple);
+        }
+        .journey-modal .journey-step {
+            margin: 24px 0;
+        }
+        .journey-modal .journey-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .journey-modal .journey-option {
+            padding: 14px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            font-weight: 500;
+        }
+        .journey-modal .journey-option:hover,
+        .journey-modal .journey-option.selected {
+            border-color: var(--ai-purple);
+            background: var(--ai-purple-soft);
+        }
+        .journey-modal .journey-navigation {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+        .journey-result {
+            background: var(--ai-purple-soft);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin-top: 24px;
+            display: none;
+        }
+        .journey-result.active {
+            display: block;
+        }
+
+        /* Audio Player */
+        .audio-player {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--ai-purple-soft);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: var(--ai-purple);
+            border: 1px solid var(--ai-purple-light);
+            transition: all 0.2s ease;
+            margin-top: 8px;
+        }
+        .audio-player:hover {
+            background: var(--ai-purple-light);
+        }
+        .audio-player.playing {
+            background: var(--ai-purple);
+            color: white;
+        }
+
+        /* Blog */
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 16px;
+        }
+        .blog-category {
+            display: inline-block;
+            background: var(--red-soft);
+            color: var(--deep-red);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            color: var(--text-light);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .blog-categories {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 32px 0;
+            flex-wrap: wrap;
+        }
+        .category-btn {
+            padding: 8px 20px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            color: var(--text-medium);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--deep-red);
+            color: white;
+            border-color: var(--deep-red);
+        }
+
+        .blog-post-large {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 48px;
+        }
+        .blog-post-large .blog-image {
+            height: 320px;
+            width: 100%;
+            border-radius: 0;
+            margin-bottom: 0;
+        }
+        .blog-post-large .blog-content {
+            padding: 32px;
+        }
+
+        /* Testimonials */
+        .testimonial-section {
+            background: var(--red-soft);
+            padding: 60px 0;
+            margin: 48px 0;
+            border-radius: var(--border-radius);
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .testimonial-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 28px;
+            box-shadow: var(--card-shadow);
+        }
+        .testimonial-quote {
+            font-size: 1.8rem;
+            color: var(--deep-red);
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        /* Consultation */
+        .consultation-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+        .consultation-option {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .consultation-option.featured {
+            border: 2px solid var(--deep-red);
+            transform: scale(1.02);
+        }
+        .consultation-option.featured::before {
+            content: 'RECOMMENDED';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--deep-red);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .consultation-price {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--deep-red);
+            margin: 16px 0;
+        }
+        .consultation-features {
+            list-style: none;
+            margin: 24px 0;
+            text-align: left;
+        }
+        .consultation-features li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-soft);
+            font-size: 0.85rem;
+        }
+        .consultation-features li i {
+            color: var(--warm-sand);
+        }
+
+        .consultation-form {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 32px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            background: var(--white);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--deep-red);
+            box-shadow: 0 0 0 3px var(--red-soft);
+        }
+
+        .contact-options {
+            display: flex;
+            gap: 20px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+        .contact-option {
+            flex: 1;
+            min-width: 200px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 28px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .contact-option:hover {
+            transform: translateY(-5px);
+            border-color: var(--deep-red);
+        }
+        .contact-option i {
+            font-size: 2rem;
+            color: var(--deep-red);
+            margin-bottom: 12px;
+        }
+
+        .specialist-card {
+            text-align: center;
+        }
+        .specialist-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--deep-red), var(--warm-sand));
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .faq-item.active {
+            border-color: var(--deep-red);
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+        .faq-answer {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            display: none;
+            font-size: 0.9rem;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 16px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            border-left: 4px solid;
+            font-size: 0.9rem;
+        }
+        .alert-success {
+            background: rgba(196, 154, 108, 0.1);
+            border-left-color: var(--warm-sand);
+        }
+        .alert-info {
+            background: var(--red-soft);
+            border-left-color: var(--deep-red);
+        }
+
+        /* WhatsApp Widget */
+        .whatsapp-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 996;
+        }
+        .whatsapp-button {
+            width: 56px;
+            height: 56px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.6rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .whatsapp-button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Partner Detail */
+        .partner-detail {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+        .partner-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--deep-red), var(--warm-sand));
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2rem;
+        }
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin: 32px 0;
+        }
+        .impact-item {
+            text-align: center;
+            padding: 24px;
+            background: var(--red-soft);
+            border-radius: var(--border-radius);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 60px 0 32px;
+            margin-top: 60px;
+        }
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        .footer-column a,
+        .footer-column li {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+        .footer-column a:hover {
+            color: var(--warm-sand);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+        .mt-4 {
+            margin-top: 32px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            h3 {
+                font-size: 1.3rem;
+            }
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            .about-image {
+                height: 280px;
+            }
+            .header-container {
+                padding: 10px 16px;
+            }
+            .container {
+                padding: 0 16px;
+            }
+            section {
+                padding: 56px 0;
+            }
+            .hero {
+                padding: 80px 0 48px;
+                min-height: 75vh;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero p {
+                font-size: 0.9rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .hero-buttons .btn {
+                justify-content: center;
+                width: 100%;
+            }
+            .blog-post-large .blog-image {
+                height: 220px;
+            }
+            .consultation-option.featured {
+                transform: scale(1);
+            }
+            .services-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .ai-chatbot-container {
+                width: calc(100vw - 32px);
+                right: 16px;
+                bottom: 90px;
+                max-height: 60vh;
+            }
+            .ai-toggle-btn {
+                right: 100px;
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+            }
+            .whatsapp-widget {
+                bottom: 20px;
+                right: 20px;
+            }
+            .whatsapp-button {
+                width: 48px;
+                height: 48px;
+                font-size: 1.4rem;
+            }
+            .consultation-options {
+                grid-template-columns: 1fr;
+            }
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .impact-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .nav-dropdown {
+                width: 100%;
+                max-width: 100%;
+            }
+            .journey-modal {
+                padding: 28px 20px;
+                width: 95%;
+            }
+        }
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+            h2 {
+                font-size: 1.4rem;
+            }
+            .hero {
+                padding: 70px 0 40px;
+                min-height: 70vh;
+            }
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            .hero p {
+                font-size: 0.85rem;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+            }
+            .logo-text h1 {
+                font-size: 0.95rem;
+            }
+            .logo-text p {
+                font-size: 0.65rem;
+            }
+            .section-title h2:after {
+                width: 50px;
+            }
+            .service-card,
+            .blog-card,
+            .partner-card,
+            .specialist-card {
+                padding: 20px;
+            }
+            .consultation-form {
+                padding: 20px;
+            }
+            .ai-chatbot-container {
+                width: calc(100vw - 20px);
+                right: 10px;
+                bottom: 80px;
+                max-height: 55vh;
+            }
+            .ai-toggle-btn {
+                right: 80px;
+                width: 42px;
+                height: 42px;
+                font-size: 1rem;
+                bottom: 24px;
+            }
+            .whatsapp-button {
+                width: 42px;
+                height: 42px;
+                font-size: 1.2rem;
+            }
+            .whatsapp-widget {
+                bottom: 16px;
+                right: 16px;
+            }
+            .impact-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .ai-toggle-btn {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <div class="logo-text">
+                    <h1>Nosim Medical Centre</h1>
+                    <p>Compassionate Oncology Care in Kenya</p>
+                </div>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="nav-dropdown" id="navDropdown" role="navigation" aria-label="Mobile navigation">
+        <ul>
+            <li><a href="javascript:void(0)" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="javascript:void(0)" class="nav-link" data-page="about"><i class="fas fa-heartbeat"></i> About Us</a></li>
+            <li><a href="javascript:void(0)" class="nav-link" data-page="services"><i class="fas fa-stethoscope"></i> Services</a></li>
+            <li><a href="javascript:void(0)" class="nav-link" data-page="partners"><i class="fas fa-handshake"></i> Partners</a></li>
+            <li><a href="javascript:void(0)" class="nav-link" data-page="blog"><i class="fas fa-newspaper"></i> Our Work</a></li>
+            <li><a href="javascript:void(0)" class="nav-link" data-page="consultation"><i class="fas fa-calendar-alt"></i> Consultation</a></li>
+        </ul>
+        <div class="dropdown-contact">
+            <a href="tel:+254704265586"><i class="fas fa-phone"></i> Call: +254 704 265 586</a>
+        </div>
+    </div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- AI Chatbot Toggle Button -->
+    <button class="ai-toggle-btn" id="aiToggleBtn" aria-label="Open AI assistant">
+        <i class="fas fa-robot"></i>
+        <span class="ai-badge">AI</span>
+    </button>
+
+    <!-- AI Chatbot Container -->
+    <div class="ai-chatbot-container" id="aiChatbotContainer">
+        <div class="ai-chatbot-header">
+            <h3><i class="fas fa-robot"></i> Nosim AI Care Assistant</h3>
+            <button class="ai-chatbot-close" id="aiChatbotClose" aria-label="Close AI assistant">&times;</button>
+        </div>
+        <div class="ai-chatbot-messages" id="aiChatMessages">
+            <!-- Bot welcome message will be added by JS -->
+        </div>
+        <div class="ai-chatbot-input">
+            <input type="text" id="aiChatInput" placeholder="Ask about cancer care, symptoms, support..." aria-label="Type your message">
+            <button id="aiChatSend" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Journey Guide Modal -->
+    <div class="journey-modal-overlay" id="journeyModalOverlay">
+        <div class="journey-modal" id="journeyModal">
+            <button class="close-modal" id="closeJourneyModal">&times;</button>
+            <h3><i class="fas fa-compass" style="color: var(--ai-purple);"></i> Guide My Journey</h3>
+            <p style="font-size: 0.9rem;">Let us help you find the right path. Answer a few simple questions.</p>
+            <div class="journey-step" id="journeyStep1">
+                <p style="font-weight: 600;">I am a...</p>
+                <div class="journey-options">
+                    <div class="journey-option" data-journey="role" data-value="patient">Newly Diagnosed Patient</div>
+                    <div class="journey-option" data-journey="role" data-value="caregiver">Caregiver / Family Member</div>
+                    <div class="journey-option" data-journey="role" data-value="second-opinion">Seeking a Second Opinion</div>
+                    <div class="journey-option" data-journey="role" data-value="community">Community Health Worker</div>
+                </div>
+            </div>
+            <div class="journey-step" id="journeyStep2" style="display: none;">
+                <p style="font-weight: 600;">I am most concerned about...</p>
+                <div class="journey-options">
+                    <div class="journey-option" data-journey="concern" data-value="diagnosis">Understanding My Diagnosis</div>
+                    <div class="journey-option" data-journey="concern" data-value="treatment">Treatment Options & Costs</div>
+                    <div class="journey-option" data-journey="concern" data-value="support">Emotional Support for Family</div>
+                    <div class="journey-option" data-journey="concern" data-value="prevention">Cancer Prevention & Screening</div>
+                </div>
+            </div>
+            <div class="journey-result" id="journeyResult"></div>
+            <div class="journey-navigation">
+                <button class="btn btn-outline" id="journeyBackBtn" style="display: none;" onclick="journeyGoBack()">Back</button>
+                <button class="btn btn-ai" id="journeyStartBtn" onclick="resetJourney()">Start Over</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Widget -->
+    <div class="whatsapp-widget">
+        <a href="https://wa.me/254704265586" class="whatsapp-button" target="_blank" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page-content active">
+        <section class="hero">
+            <div class="slideshow-container">
+                <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+                <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1586773860418-dc22f8b874bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Healing with Compassion, Caring with Hope</h1>
+                    <p>At Nosim Medical Centre, we provide complete oncology care through advanced medicine, expert specialists, and heartfelt support. We walk with you through prevention, diagnosis, treatment, and recovery with empathy and understanding.</p>
+                    <div class="hero-buttons">
+                        <a href="javascript:void(0)" class="btn btn-primary nav-link" data-page="consultation"><i class="fas fa-calendar-alt"></i> Book Consultation</a>
+                        <a href="javascript:void(0)" class="btn btn-ai-outline" onclick="openJourneyGuide()"><i class="fas fa-compass"></i> Guide My Journey</a>
+                        <a href="tel:+254704265586" class="btn btn-outline"><i class="fas fa-phone"></i> Call Support Line</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-title"><h2>Our Healing Approach</h2></div>
+                <div class="about-container">
+                    <div>
+                        <h3>Hope-Centered Care</h3>
+                        <p>Nosim Medical Centre is a newly established oncology center in Nairobi, founded by Dr. Paul Gwako. Though we opened our doors just two months ago, we bring decades of combined specialist experience and a deep commitment to compassionate cancer care. We focus on the whole person—body, mind, and spirit.</p>
+                        <div class="about-stats">
+                            <div class="stat-item"><div class="stat-number">120+</div><div>Patients Welcomed</div></div>
+                            <div class="stat-item"><div class="stat-number">3</div><div>Specialist Doctors</div></div>
+                            <div class="stat-item"><div class="stat-number">98%</div><div>Patient Satisfaction</div></div>
+                        </div>
+                        <a href="javascript:void(0)" class="btn btn-primary nav-link" data-page="about"><i class="fas fa-heart"></i> Learn More About Us</a>
+                    </div>
+                    <div class="about-image"><i class="fas fa-hands-helping"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: var(--white-soft);">
+            <div class="container">
+                <div class="section-title"><h2>Comprehensive Healing Services</h2></div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-search-heart"></i></div>
+                        <h3>Gentle Diagnostics & Early Detection</h3>
+                        <p>Advanced diagnostic services prioritizing patient comfort and emotional wellbeing. Led by Dr. Vyionnah, our oncology lab specialist.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check"></i> Oncology Laboratory Services</li>
+                            <li><i class="fas fa-check"></i> Tumor Marker Analysis</li>
+                            <li><i class="fas fa-check"></i> Genetic Testing & Counseling</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-hand-holding-medical"></i></div>
+                        <h3>Personalized Treatment Plans</h3>
+                        <p>Individualized cancer care designed by Dr. Paul Gwako, respecting each patient's unique journey, values, and quality of life.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check"></i> Comfort-Managed Chemotherapy</li>
+                            <li><i class="fas fa-check"></i> Precision Radiotherapy Planning</li>
+                            <li><i class="fas fa-check"></i> Compassionate Surgical Referrals</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="text-center mt-4"><a href="javascript:void(0)" class="btn btn-primary nav-link" data-page="services"><i class="fas fa-hands-helping"></i> View All Services</a></div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-title"><h2>Stories of Hope & Healing</h2></div>
+                <div class="blog-grid">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Patient Care" class="blog-image">
+                        <div class="blog-content">
+                            <span class="blog-category">Patient Journey</span>
+                            <h3>Our First Patient: Mama Njeri's Story</h3>
+                            <p>How our team supported Mama Njeri through her initial diagnosis and first chemotherapy cycles with compassionate care.</p>
+                            <div class="blog-meta"><span><i class="fas fa-calendar"></i> April 2026</span><span><i class="fas fa-heart"></i> Ongoing Care</span></div>
+                            <button class="audio-player" onclick="toggleAudioNarration(this, 'Our first patient Mama Njeri came to us just weeks after we opened. She was anxious and uncertain. Dr. Paul Gwako sat with her for over an hour, explaining every step. Today, she is responding well to treatment and her family is hopeful.')" aria-label="Listen to this story">
+                                <i class="fas fa-headphones"></i> Listen to Story
+                            </button>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Community Outreach" class="blog-image">
+                        <div class="blog-content">
+                            <span class="blog-category">Community Project</span>
+                            <h3>First Community Screening Day</h3>
+                            <p>Our inaugural free screening event in partnership with Iyiook Jiinue CBO reached 85 community members in rural Nairobi.</p>
+                            <div class="blog-meta"><span><i class="fas fa-calendar"></i> March 2026</span><span><i class="fas fa-users"></i> 85 Screened</span></div>
+                            <button class="audio-player" onclick="toggleAudioNarration(this, 'In March 2026, we held our first community screening day. Over 85 people received free cancer screenings. Dr. Vyionnah led the lab team, processing samples on-site. We identified 3 early-stage cases that are now receiving treatment.')" aria-label="Listen to this story">
+                                <i class="fas fa-headphones"></i> Listen to Story
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4"><a href="javascript:void(0)" class="btn btn-primary nav-link" data-page="blog"><i class="fas fa-newspaper"></i> View All Stories</a></div>
+            </div>
+        </section>
+
+        <section style="background: var(--white-soft);">
+            <div class="container">
+                <div class="section-title"><h2>Begin Your Healing Journey</h2></div>
+                <div class="about-container">
+                    <div>
+                        <h3>Caring Connection</h3>
+                        <p>We offer consultation options designed for comfort and convenience. Choose what feels right for you.</p>
+                        <div style="margin-top: 24px;">
+                            <h4>Consultation Types:</h4>
+                            <ul class="service-list" style="margin-top: 16px;">
+                                <li><i class="fas fa-video" style="color: var(--deep-red);"></i> <strong>Video Consultation:</strong> KES 2,000-5,000</li>
+                                <li><i class="fas fa-user-md" style="color: var(--deep-red);"></i> <strong>In-Person:</strong> KES 3,000-6,000</li>
+                                <li><i class="fas fa-phone" style="color: var(--deep-red);"></i> <strong>Phone:</strong> KES 1,500-3,000</li>
+                            </ul>
+                        </div>
+                        <div class="mt-4"><a href="javascript:void(0)" class="btn btn-primary nav-link" data-page="consultation"><i class="fas fa-calendar-check"></i> Book Consultation</a></div>
+                    </div>
+                    <div>
+                        <div class="contact-options">
+                            <div class="contact-option">
+                                <i class="fab fa-whatsapp"></i>
+                                <h4>WhatsApp Care</h4>
+                                <p>+254 704 265 586</p>
+                                <a href="https://wa.me/254704265586" class="btn btn-outline" style="margin-top: 12px; padding: 8px 16px; font-size: 0.8rem;" target="_blank">Chat Now</a>
+                            </div>
+                            <div class="contact-option">
+                                <i class="fas fa-phone"></i>
+                                <h4>Comfort Call</h4>
+                                <p>+254 704 265 586</p>
+                                <a href="tel:+254704265586" class="btn btn-outline" style="margin-top: 12px; padding: 8px 16px; font-size: 0.8rem;">Call Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonial-section">
+            <div class="container">
+                <div class="section-title"><h2>Voices of Hope</h2><p>What our early patients and partners say</p></div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                        <p>"I was scared when I first came to Nosim. Dr. Gwako spent time explaining everything. The care team made me feel like family. I'm now hopeful about my treatment journey."</p>
+                        <div style="margin-top: 16px;"><strong>Jane M.</strong><p style="font-size: 0.8rem;">Breast Cancer Patient</p></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                        <p>"The lab diagnostics team led by Dr. Vyionnah is thorough and compassionate. As a referring doctor, I trust Nosim with my patients' oncology needs."</p>
+                        <div style="margin-top: 16px;"><strong>Dr. Otieno</strong><p style="font-size: 0.8rem;">Referral Partner</p></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                        <p>"Our partnership with Nosim on community screenings has already made an impact. The team's dedication to reaching underserved areas is inspiring."</p>
+                        <div style="margin-top: 16px;"><strong>Community Health Worker</strong><p style="font-size: 0.8rem;">Iyiook Jiinue CBO</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page-content">
+        <section class="hero" style="padding: 100px 0 48px; min-height: auto;">
+            <div class="container"><div class="hero-content"><h1>Our Healing Journey</h1><p>Established 2026, providing compassionate oncology care with medical excellence and heartfelt support.</p></div></div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="about-container">
+                    <div>
+                        <h2>Our Mission & Vision</h2>
+                        <h3>Creating a Sanctuary of Healing</h3>
+                        <p>Founded in 2026 by Dr. Paul Gwako, Nosim Medical Centre began with a simple yet powerful vision: to create a place where cancer patients receive not just medical treatment, but comprehensive, compassionate care that addresses their physical, emotional, and spiritual needs. In our first two months, we've welcomed over 120 patients and built a foundation of trust in our community.</p>
+                        <div class="alert alert-info"><i class="fas fa-heart" style="margin-right: 10px;"></i> <strong>Our Core Philosophy:</strong> We believe healing happens best when patients feel heard, supported, and hopeful throughout their journey.</div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px;">
+                            <div class="service-card"><div class="service-icon"><i class="fas fa-bullseye"></i></div><h4>Our Mission</h4><p>To provide comprehensive, compassionate oncology care that combines medical excellence with emotional support.</p></div>
+                            <div class="service-card"><div class="service-icon"><i class="fas fa-eye"></i></div><h4>Our Vision</h4><p>To be Kenya's most trusted center for compassionate cancer care, nurturing body, mind, and spirit.</p></div>
+                        </div>
+                    </div>
+                    <div class="about-image"><i class="fas fa-history"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: var(--white-soft);">
+            <div class="container">
+                <div class="section-title"><h2>Our Compassionate Medical Team</h2></div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-user-md"></i></div>
+                        <h3>Dr. Paul Gwako</h3>
+                        <p style="color: var(--deep-red); font-weight: 600;">Chief Oncologist & Medical Director</p>
+                        <p>With over 12 years of experience in medical oncology across leading hospitals, Dr. Gwako founded Nosim Medical Centre to create a truly patient-centered cancer care experience. He specializes in medical oncology, chemotherapy management, and palliative care.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check"></i> MBChB, MMed (Oncology)</li>
+                            <li><i class="fas fa-check"></i> 12+ Years Clinical Experience</li>
+                            <li><i class="fas fa-check"></i> Palliative Care Certified</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-flask"></i></div>
+                        <h3>Dr. Vyionnah Achieng</h3>
+                        <p style="color: var(--deep-red); font-weight: 600;">Oncology Laboratory Specialist</p>
+                        <p>Dr. Vyionnah leads our diagnostic laboratory services with expertise in oncology pathology, tumor marker analysis, and genetic testing. She ensures accurate, timely diagnostics that guide personalized treatment plans.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check"></i> BSc, MSc (Clinical Pathology)</li>
+                            <li><i class="fas fa-check"></i> 8+ Years Lab Experience</li>
+                            <li><i class="fas fa-check"></i> Molecular Diagnostics Specialist</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-user-nurse"></i></div>
+                        <h3>Dr. James Ochieng</h3>
+                        <p style="color: var(--deep-red); font-weight: 600;">Clinical Oncologist</p>
+                        <p>Dr. Ochieng works alongside Dr. Gwako in patient care, bringing expertise in radiotherapy planning and supportive care management. He is dedicated to ensuring every patient receives comprehensive, coordinated treatment.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check"></i> MBChB, MMed (Clinical Oncology)</li>
+                            <li><i class="fas fa-check"></i> 6+ Years Oncology Practice</li>
+                            <li><i class="fas fa-check"></i> Supportive Care Specialist</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-title"><h2>Our Healing Timeline</h2></div>
+                <div style="max-width: 700px; margin: 0 auto;">
+                    <div class="service-card" style="margin-bottom: 24px;">
+                        <div class="service-icon"><i class="fas fa-seedling"></i></div>
+                        <h3>February 2026 - Our Beginning</h3>
+                        <p>Nosim Medical Centre opened its doors in Nairobi with Dr. Paul Gwako as Medical Director and Dr. Vyionnah leading laboratory services. Our mission: compassionate oncology care for all Kenyans.</p>
+                        <ul class="service-list"><li><i class="fas fa-check"></i> Facility opened with 3 consultation rooms</li><li><i class="fas fa-check"></i> Oncology lab services established</li><li><i class="fas fa-check"></i> First 50 patients welcomed</li></ul>
+                    </div>
+                    <div class="service-card" style="margin-bottom: 24px;">
+                        <div class="service-icon"><i class="fas fa-tree"></i></div>
+                        <h3>March 2026 - Growing Our Reach</h3>
+                        <p>Launched our first community screening program and formalized partnership with Iyiook Jiinue CBO for rural outreach.</p>
+                        <ul class="service-list"><li><i class="fas fa-check"></i> Community screening program launched</li><li><i class="fas fa-check"></i> Partnership with Iyiook Jiinue CBO signed</li><li><i class="fas fa-check"></i> Dr. Ochieng joined the clinical team</li></ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-mountain"></i></div>
+                        <h3>April 2026 - Building Our Future</h3>
+                        <p>Expanding services with plans for chemotherapy suite and enhanced diagnostic capabilities. Our patient family grows daily.</p>
+                        <ul class="service-list"><li><i class="fas fa-check"></i> 120+ patients milestone reached</li><li><i class="fas fa-check"></i> Chemotherapy suite under development</li><li><i class="fas fa-check"></i> Faraja Cancer Support partnership initiated</li></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page-content">
+        <section class="hero" style="padding: 100px 0 48px; min-height: auto;">
+            <div class="container"><div class="hero-content"><h1>Comprehensive Healing Services</h1><p>Complete oncology care from prevention to recovery, delivered with compassion and expertise by our dedicated team.</p></div></div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-title"><h2>Our Complete Care Pathway</h2></div>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">At Nosim Medical Centre, we provide a complete continuum of cancer care services. Each service is designed with compassion, comfort, and clinical excellence at its core.</p>
+                
+                <div style="margin-bottom: 64px;">
+                    <h3 style="text-align: center; margin-bottom: 32px;"><i class="fas fa-search-heart" style="color: var(--deep-red); margin-right: 12px;"></i> Diagnostic & Early Detection Services</h3>
+                    <p style="text-align: center; margin-bottom: 24px; color: var(--text-light);">Led by Dr. Vyionnah, our Oncology Laboratory Specialist</p>
+                    <div class="services-grid">
+                        <div class="service-card"><h4>Laboratory Diagnostics</h4><p><strong>Accurate Testing with Compassion</strong></p><ul class="service-list"><li><i class="fas fa-check"></i> Tumor Marker Analysis</li><li><i class="fas fa-check"></i> Genetic Testing & Counseling</li><li><i class="fas fa-check"></i> Comprehensive Blood Work</li><li><i class="fas fa-check"></i> Pathology Review Services</li></ul><p><strong>Cost Range:</strong> KES 5,000 - 40,000</p></div>
+                        <div class="service-card"><h4>Imaging Services (Partner Network)</h4><p><strong>Coordinated Imaging Referrals</strong></p><ul class="service-list"><li><i class="fas fa-check"></i> CT & MRI Referrals</li><li><i class="fas fa-check"></i> Ultrasound Coordination</li><li><i class="fas fa-check"></i> Mammography Referrals</li><li><i class="fas fa-check"></i> PET-CT Coordination</li></ul><p><strong>Cost Range:</strong> KES 8,000 - 75,000</p></div>
+                        <div class="service-card"><h4>Screening Programs</h4><p><strong>Preventive Care Initiatives</strong></p><ul class="service-list"><li><i class="fas fa-check"></i> Cancer Screening Packages</li><li><i class="fas fa-check"></i> High-Risk Assessment</li><li><i class="fas fa-check"></i> Family History Evaluation</li><li><i class="fas fa-check"></i> Community Outreach Screening</li></ul><p><strong>Cost Range:</strong> KES 3,000 - 25,000</p></div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 64px;">
+                    <h3 style="text-align: center; margin-bottom: 32px;"><i class="fas fa-hand-holding-medical" style="color: var(--deep-red); margin-right: 12px;"></i> Treatment Services</h3>
+                    <p style="text-align: center; margin-bottom: 24px; color: var(--text-light);">Led by Dr. Paul Gwako and Dr. James Ochieng</p>
+                    <div class="services-grid">
+                        <div class="service-card"><h4>Medical Oncology</h4><p><strong>Comfort-Managed Chemotherapy</strong></p><ul class="service-list"><li><i class="fas fa-check"></i> Outpatient Chemotherapy</li><li><i class="fas fa-check"></i> Immunotherapy Administration</li><li><i class="fas fa-check"></i> Targeted Therapy Programs</li><li><i class="fas fa-check"></i> Hormone Therapy Management</li></ul><p><strong>Session Cost:</strong> KES 8,000 - 50,000 per cycle</p></div>
+                        <div class="service-card"><h4>Radiation Oncology</h4><p><strong>Precision Radiotherapy Planning</strong></p><ul class="service-list"><li><i class="fas fa-check"></i> Treatment Planning & Coordination</li><li><i class="fas fa-check"></i> IMRT Referrals</li><li><i class="fas fa-check"></i> Treatment Monitoring</li><li><i class="fas fa-check"></i> Side Effect Management</li></ul><p><strong>Treatment Cost:</strong> From KES 150,000 per course</p></div>
+                        <div class="service-card"><h4>Surgical Coordination</h4><p><strong>Compassionate Surgical Referrals</strong></p><ul class="service-list"><li><i class="fas fa-check"></i> Surgical Oncology Referrals</li><li><i class="fas fa-check"></i> Pre-Surgical Consultation</li><li><i class="fas fa-check"></i> Post-Surgical Care</li><li><i class="fas fa-check"></i> Reconstructive Surgery Referrals</li></ul><p><strong>Consultation:</strong> KES 3,000 - 6,000</p></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="text-align: center; margin-bottom: 32px;"><i class="fas fa-hands" style="color: var(--deep-red); margin-right: 12px;"></i> Supportive Care Services</h3>
+                    <div class="services-grid">
+                        <div class="service-card"><h4>Symptom Management</h4><p><strong>Comfort & Quality of Life</strong></p><ul class="service-list"><li><i class="fas fa-check"></i> Pain Management</li><li><i class="fas fa-check"></i> Nausea & Fatigue Control</li><li><i class="fas fa-check"></i> Nutritional Support</li><li><i class="fas fa-check"></i> Sleep Management</li></ul><p><strong>Consultation:</strong> KES 2,000 - 5,000 per session</p></div>
+                        <div class="service-card"><h4>Emotional Support</h4><p><strong>Psychological & Spiritual Care</strong></p><ul class="service-list"><li><i class="fas fa-check"></i> Individual Counseling</li><li><i class="fas fa-check"></i> Family Therapy</li><li><i class="fas fa-check"></i> Support Groups (Weekly)</li><li><i class="fas fa-check"></i> Spiritual Care</li></ul><p><strong>Session Cost:</strong> KES 1,500 - 4,000</p></div>
+                        <div class="service-card"><h4>Integrative Therapies</h4><p><strong>Holistic Healing Approaches</strong></p><ul class="service-list"><li><i class="fas fa-check"></i> Oncology Massage</li><li><i class="fas fa-check"></i> Music & Art Therapy</li><li><i class="fas fa-check"></i> Mindfulness & Meditation</li><li><i class="fas fa-check"></i> Yoga for Patients</li></ul><p><strong>Session Cost:</strong> KES 1,000 - 3,000</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PARTNERS PAGE - abbreviated for brevity, keeping key sections -->
+    <div id="partners" class="page-content">
+        <section class="hero" style="padding: 100px 0 48px; min-height: auto;">
+            <div class="container"><div class="hero-content"><h1>Our Healing Community</h1><p>Working together with organizations that share our commitment to compassionate cancer care in Kenya.</p></div></div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-title"><h2>Primary Healing Partner</h2></div>
+                <div class="partner-detail"><div class="partner-logo"><i class="fas fa-hands-heart"></i></div><h3 style="text-align: center;">Iyiook Jiinue Community-Based Organization</h3><p style="text-align: center; color: var(--deep-red); margin-bottom: 24px;"><strong>Partnership Since: March 2026</strong></p><div class="about-container"><div><h4>Partnership Overview</h4><p>Our first community partnership, Iyiook Jiinue CBO works with us to bring cancer awareness and screening to rural and underserved communities across Kenya.</p><ul class="service-list"><li><i class="fas fa-check"></i> <strong>Mobile Screening:</strong> Monthly outreach to rural counties</li><li><i class="fas fa-check"></i> <strong>Patient Navigation:</strong> Community health workers guide patients</li><li><i class="fas fa-check"></i> <strong>Education Programs:</strong> Cancer awareness campaigns</li></ul></div><div><h4>Impact (First 2 Months)</h4><div class="service-card" style="margin-bottom: 16px;"><h5>Community Reach</h5><p><strong>85+</strong> individuals screened in first event</p></div><div class="service-card"><h5>Early Detection</h5><p><strong>3</strong> early-stage cases identified & receiving care</p></div></div></div></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- BLOG PAGE -->
+    <div id="blog" class="page-content">
+        <section class="hero" style="padding: 100px 0 48px; min-height: auto;">
+            <div class="container"><div class="hero-content"><h1>Our Healing Work in Action</h1><p>Stories of hope and community impact from Nosim Medical Centre's first months.</p></div></div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-title"><h2>Featured Story</h2></div>
+                <div class="blog-post-large">
+                    <img src="https://images.unsplash.com/photo-1586773860418-dc22f8b874bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Patient Recovery" class="blog-image">
+                    <div class="blog-content">
+                        <span class="blog-category">Patient Story</span>
+                        <h2>Mama Njeri: Our First Patient's Journey</h2>
+                        <p><strong>April 15, 2026 | By Dr. Paul Gwako</strong></p>
+                        <p style="font-size: 1rem;">When Mama Njeri, a 58-year-old grandmother from Nairobi, walked through our doors in our first week, she had just been diagnosed with Stage II breast cancer. She was our very first patient. Today, she's responding well to chemotherapy and her story represents everything we stand for.</p>
+                        <ul class="service-list"><li><i class="fas fa-check"></i> <strong>Comprehensive Assessment:</strong> Full diagnostic workup led by Dr. Vyionnah</li><li><i class="fas fa-check"></i> <strong>Personalized Treatment:</strong> Chemotherapy plan designed by Dr. Gwako</li><li><i class="fas fa-check"></i> <strong>Emotional Support:</strong> Weekly counseling sessions for patient and family</li></ul>
+                        <div class="blog-meta" style="margin-top: 24px;"><span><i class="fas fa-heart"></i> Responding Well to Treatment</span><span><i class="fas fa-calendar-check"></i> Ongoing Care</span></div>
+                        <button class="audio-player" onclick="toggleAudioNarration(this, 'Mama Njeri came to us in our first week. She was our very first patient. Dr. Paul Gwako and the team created a personalized chemotherapy plan. With support from her family and our counseling team, she is responding well and remains hopeful about her recovery journey.')" style="margin-top: 16px;">
+                            <i class="fas fa-headphones"></i> Listen to This Story
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: var(--white-soft);">
+            <div class="container">
+                <div class="blog-categories">
+                    <button class="category-btn active" data-category="all">All Stories</button>
+                    <button class="category-btn" data-category="patient">Patient Stories</button>
+                    <button class="category-btn" data-category="community">Community Projects</button>
+                    <button class="category-btn" data-category="facility">Facility Updates</button>
+                </div>
+                <div class="blog-grid" id="blogGrid">
+                    <div class="blog-card" data-category="patient"><img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="blog-image"><div class="blog-content"><span class="blog-category">Patient Story</span><h3>James: Finding Hope After Diagnosis</h3><p>A 45-year-old father of four begins his treatment journey with courage and our team's support.</p><div class="blog-meta"><span><i class="fas fa-calendar"></i> April 2026</span><span><i class="fas fa-clock"></i> 4 min read</span></div><button class="audio-player" onclick="toggleAudioNarration(this, 'James, a 45-year-old father, was diagnosed with colorectal cancer. Our team created a comprehensive treatment plan including chemotherapy and supportive care. His family has been actively involved in his healing journey.')"><i class="fas fa-headphones"></i> Listen</button></div></div>
+                    <div class="blog-card" data-category="community"><img src="https://images.unsplash.com/photo-1516549655669-df6654e435de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="blog-image"><div class="blog-content"><span class="blog-category">Community Project</span><h3>First Community Screening Success</h3><p>85 individuals screened in our inaugural community outreach event with Iyiook Jiinue CBO.</p><div class="blog-meta"><span><i class="fas fa-calendar"></i> March 2026</span><span><i class="fas fa-users"></i> 85 Screened</span></div><button class="audio-player" onclick="toggleAudioNarration(this, 'Our first community screening event was a success. Dr. Vyionnah and the lab team processed samples on-site. We identified 3 early-stage cancer cases that are now receiving treatment at Nosim Medical Centre.')"><i class="fas fa-headphones"></i> Listen</button></div></div>
+                    <div class="blog-card" data-category="facility"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="blog-image"><div class="blog-content"><span class="blog-category">Facility Update</span><h3>Chemotherapy Suite Coming Soon</h3><p>Construction underway for our dedicated chemotherapy treatment space, designed for patient comfort.</p><div class="blog-meta"><span><i class="fas fa-calendar"></i> April 2026</span><span><i class="fas fa-hard-hat"></i> In Development</span></div><button class="audio-player" onclick="toggleAudioNarration(this, 'We are excited to announce that our dedicated chemotherapy suite is under development. The space is designed for patient comfort with reclining chairs, natural light, and a calming environment. Expected completion is June 2026.')"><i class="fas fa-headphones"></i> Listen</button></div></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONSULTATION PAGE -->
+    <div id="consultation" class="page-content">
+        <section class="hero" style="padding: 100px 0 48px; min-height: auto;">
+            <div class="container"><div class="hero-content"><h1>Begin Your Healing Journey</h1><p>Take the first step toward compassionate cancer care with Dr. Paul Gwako and our expert team.</p><div class="hero-buttons"><a href="javascript:void(0)" class="btn btn-primary scroll-to-form"><i class="fas fa-calendar-alt"></i> Book Consultation</a><a href="tel:+254704265586" class="btn btn-outline"><i class="fas fa-phone"></i> Call: +254 704 265 586</a></div></div></div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-title"><h2>Meet Our Specialists</h2></div>
+                <div class="specialist-grid">
+                    <div class="specialist-card"><div class="specialist-image"><i class="fas fa-user-md"></i></div><h4>Dr. Paul Gwako</h4><p style="color: var(--deep-red); font-weight: 600;">Chief Oncologist & Medical Director</p><p>12+ years experience in medical oncology. Leads all patient treatment plans with compassion and expertise.</p></div>
+                    <div class="specialist-card"><div class="specialist-image"><i class="fas fa-flask"></i></div><h4>Dr. Vyionnah Achieng</h4><p style="color: var(--deep-red); font-weight: 600;">Oncology Lab Specialist</p><p>8+ years in clinical pathology and molecular diagnostics. Ensures accurate and timely lab results.</p></div>
+                    <div class="specialist-card"><div class="specialist-image"><i class="fas fa-user-nurse"></i></div><h4>Dr. James Ochieng</h4><p style="color: var(--deep-red); font-weight: 600;">Clinical Oncologist</p><p>6+ years in oncology practice. Specializes in radiotherapy planning and supportive care management.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bookingForm">
+            <div class="container">
+                <div class="section-title"><h2>Book Your Consultation</h2></div>
+                <div class="about-container">
+                    <div><h3>What to Expect</h3><div style="margin-top: 24px;"><div class="service-card" style="margin-bottom: 16px;"><h4><i class="fas fa-clock" style="color: var(--deep-red); margin-right: 8px;"></i> Within 24 Hours</h4><p>Our care team will call to confirm your appointment details.</p></div><div class="service-card" style="margin-bottom: 16px;"><h4><i class="fas fa-calendar-check" style="color: var(--deep-red); margin-right: 8px;"></i> Appointment Confirmation</h4><p>You'll receive date, time, and specialist confirmation.</p></div><div class="service-card"><h4><i class="fas fa-file-medical" style="color: var(--deep-red); margin-right: 8px;"></i> Pre-Consultation Guide</h4><p>We'll send preparation information and what to bring.</p></div></div></div>
+                    <div class="consultation-form"><form id="bookingFormElement"><div class="form-group"><label>Full Name *</label><input type="text" id="bookingName" class="form-control" required></div><div class="form-group"><label>Phone Number *</label><input type="tel" id="bookingPhone" class="form-control" value="+254 " required></div><div class="form-group"><label>Email Address *</label><input type="email" id="bookingEmail" class="form-control" required></div><div class="form-group"><label>Consultation Type *</label><select id="bookingType" class="form-control" required><option value="">Select type</option><option value="video">Video (KES 2,000-5,000)</option><option value="in-person">In-Person (KES 3,000-6,000)</option><option value="phone">Phone (KES 1,500-3,000)</option></select></div><div class="form-group"><label>Preferred Specialist</label><select id="bookingSpecialist" class="form-control"><option value="">Any available</option><option value="gwako">Dr. Paul Gwako - Medical Oncology</option><option value="vyionnah">Dr. Vyionnah - Lab Consultation</option><option value="ochieng">Dr. James Ochieng - Clinical Oncology</option></select></div><div class="form-group"><label>Preferred Date *</label><input type="date" id="bookingDate" class="form-control" required></div><div class="form-group"><label>Preferred Time *</label><select id="bookingTime" class="form-control" required><option value="">Select time</option><option value="morning">Morning (8 AM - 12 PM)</option><option value="afternoon">Afternoon (12 PM - 4 PM)</option><option value="evening">Evening (4 PM - 7 PM)</option></select></div><div class="form-group"><label>Main Concern *</label><textarea id="bookingConcern" class="form-control" rows="3" required placeholder="Briefly describe your concern"></textarea></div><div class="alert alert-info"><i class="fas fa-info-circle"></i> Our team will contact you within 24 hours to confirm.</div><button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;"><i class="fas fa-paper-plane"></i> Submit Booking Request</button></form></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-title"><h2>Frequently Asked Questions</h2></div>
+                <div class="faq-container">
+                    <div class="faq-item"><div class="faq-question"><span>What should I bring to my first consultation?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Please bring any previous medical records, recent test results, list of current medications, photo ID, and insurance information if applicable.</p></div></div>
+                    <div class="faq-item"><div class="faq-question"><span>Who will I see during my consultation?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>You will be seen by Dr. Paul Gwako, our Chief Oncologist, or Dr. James Ochieng. Dr. Vyionnah may also consult if lab work is needed.</p></div></div>
+                    <div class="faq-item"><div class="faq-question"><span>Is Nosim Medical Centre accepting new patients?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Yes! We are a new facility and warmly welcome new patients. We have availability for timely appointments.</p></div></div>
+                    <div class="faq-item"><div class="faq-question"><span>What insurance do you accept?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>We accept NHIF and are in the process of onboarding major private insurers. Self-pay options with flexible payment plans are available.</p></div></div>
+                    <div class="faq-item"><div class="faq-question"><span>Can I bring a family member?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Absolutely. We encourage patients to bring one or two support persons to all consultations.</p></div></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column"><h3>Nosim Medical Centre</h3><p>A sanctuary of compassionate oncology care providing medical excellence with heartfelt support in Nairobi, Kenya.</p><p><i class="fas fa-certificate"></i> <strong>Founded:</strong> February 2026</p><p><i class="fas fa-user-md"></i> <strong>Medical Director:</strong> Dr. Paul Gwako</p></div>
+                <div class="footer-column"><h3>Quick Links</h3><ul><li><a href="javascript:void(0)" class="nav-link" data-page="home"><i class="fas fa-home"></i> Home</a></li><li><a href="javascript:void(0)" class="nav-link" data-page="about"><i class="fas fa-heart"></i> About Us</a></li><li><a href="javascript:void(0)" class="nav-link" data-page="services"><i class="fas fa-hands-helping"></i> Services</a></li><li><a href="javascript:void(0)" class="nav-link" data-page="consultation"><i class="fas fa-calendar-heart"></i> Book Consultation</a></li></ul></div>
+                <div class="footer-column"><h3>Contact Us</h3><ul><li><i class="fas fa-phone"></i> +254 704 265 586</li><li><i class="fab fa-whatsapp"></i> +254 704 265 586</li><li><i class="fas fa-envelope"></i> care@nosimmedical.co.ke</li><li><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</li></ul></div>
+                <div class="footer-column"><h3>Our Team</h3><ul><li><i class="fas fa-user-md"></i> Dr. Paul Gwako - Chief Oncologist</li><li><i class="fas fa-flask"></i> Dr. Vyionnah Achieng - Lab Specialist</li><li><i class="fas fa-user-nurse"></i> Dr. James Ochieng - Clinical Oncologist</li></ul></div>
+            </div>
+            <div class="copyright"><p>&copy; 2026 Nosim Medical Centre. All rights reserved. | Established February 2026 | Nairobi, Kenya</p><p>Contact: +254 704 265 586 | care@nosimmedical.co.ke</p></div>
+        </div>
+    </footer>
+
+    <script>
+        // ============ NAVIGATION ============
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page-content');
+        const menuToggle = document.getElementById('menuToggle');
+        const navDropdown = document.getElementById('navDropdown');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        function closeMenu() {
+            navDropdown.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            menuToggle.classList.remove('active');
+        }
+
+        function openMenu() {
+            navDropdown.classList.add('active');
+            menuOverlay.classList.add('active');
+            menuToggle.classList.add('active');
+        }
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navDropdown.classList.contains('active') ? closeMenu() : openMenu();
+            });
+        }
+        if (menuOverlay) {
+            menuOverlay.addEventListener('click', closeMenu);
+        }
+
+        function switchPage(pageId) {
+            pages.forEach(page => page.classList.remove('active'));
+            const activePage = document.getElementById(pageId);
+            if (activePage) activePage.classList.add('active');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) link.classList.add('active');
+            });
+            closeMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.dataset.page;
+                if (pageId) switchPage(pageId);
+            });
+        });
+        switchPage('home');
+
+        // ============ SLIDESHOW ============
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        if (slides.length) {
+            function showSlide(index) {
+                slides.forEach(s => s.classList.remove('active'));
+                if (slides[index]) slides[index].classList.add('active');
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }
+            showSlide(0);
+            setInterval(nextSlide, 5000);
+        }
+
+        // ============ AI CHATBOT (Tier 1) ============
+        const aiToggleBtn = document.getElementById('aiToggleBtn');
+        const aiChatbotContainer = document.getElementById('aiChatbotContainer');
+        const aiChatbotClose = document.getElementById('aiChatbotClose');
+        const aiChatMessages = document.getElementById('aiChatMessages');
+        const aiChatInput = document.getElementById('aiChatInput');
+        const aiChatSend = document.getElementById('aiChatSend');
+        let isAiOpen = false;
+
+        // AI Knowledge Base
+        const aiKnowledge = {
+            greetings: ['hello', 'hi', 'hey', 'greetings', 'good morning', 'good afternoon', 'good evening'],
+            symptoms: ['symptom', 'symptoms', 'pain', 'feeling', 'tired', 'fatigue', 'nausea', 'lump', 'bleeding', 'weight loss'],
+            diagnosis: ['diagnosis', 'diagnosed', 'cancer', 'tumor', 'malignant', 'benign', 'stage'],
+            treatment: ['treatment', 'chemotherapy', 'chemotherapy', 'radiation', 'radiotherapy', 'surgery', 'medication'],
+            support: ['support', 'counseling', 'emotional', 'family', 'caregiver', 'help', 'scared', 'worried', 'anxiety'],
+            booking: ['book', 'appointment', 'consultation', 'schedule', 'see doctor', 'visit'],
+            cost: ['cost', 'price', 'payment', 'insurance', 'nhif', 'afford', 'expensive', 'cheap'],
+            doctors: ['doctor', 'gwako', 'vyionnah', 'ochieng', 'specialist', 'who']
+        };
+
+        function getAIResponse(message) {
+            const msg = message.toLowerCase().trim();
+            
+            // Check for greetings
+            if (aiKnowledge.greetings.some(word => msg.includes(word))) {
+                return "Hello! I'm Nosim AI Care Assistant. I'm here to help you navigate your cancer care journey. How can I support you today? You can ask me about our services, doctors, booking a consultation, or any concerns you may have.";
+            }
+            
+            // Check for symptoms
+            if (aiKnowledge.symptoms.some(word => msg.includes(word))) {
+                return "I understand you're experiencing some symptoms, and that can be worrying. While I can't provide medical diagnosis, here's what I can tell you:\n\n• Our Chief Oncologist, Dr. Paul Gwako, is available for comprehensive evaluation\n• Dr. Vyionnah leads our lab diagnostics for accurate testing\n• We offer compassionate, thorough assessments\n\nWould you like me to help you book a consultation? You can also call our 24/7 line at +254 704 265 586 for immediate guidance.";
+            }
+            
+            // Check for diagnosis
+            if (aiKnowledge.diagnosis.some(word => msg.includes(word))) {
+                return "Receiving a cancer diagnosis can feel overwhelming. At Nosim Medical Centre, we're here to support you every step of the way:\n\n• Dr. Paul Gwako creates personalized treatment plans\n• Our team provides emotional and psychological support\n• We explain everything clearly so you understand your options\n\nWould you like to learn about our treatment services or book a consultation with Dr. Gwako?";
+            }
+            
+            // Check for treatment
+            if (aiKnowledge.treatment.some(word => msg.includes(word))) {
+                return "We offer comprehensive cancer treatment services:\n\n• Medical Oncology (Chemotherapy) - Led by Dr. Paul Gwako\n• Radiation Therapy Planning - Coordinated by Dr. James Ochieng\n• Surgical Referrals - We coordinate with trusted surgical partners\n• Supportive Care - Pain management, nutrition, counseling\n\nCosts vary by treatment type. Would you like me to help you book a consultation to discuss your specific needs?";
+            }
+            
+            // Check for support
+            if (aiKnowledge.support.some(word => msg.includes(word))) {
+                return "Emotional support is a vital part of healing. At Nosim, we offer:\n\n• Individual counseling sessions\n• Family therapy and support\n• Weekly support groups\n• Spiritual care services\n• Caregiver support programs\n\nYou don't have to face this alone. Would you like to speak with our support team or book a consultation?";
+            }
+            
+            // Check for booking
+            if (aiKnowledge.booking.some(word => msg.includes(word))) {
+                return "I'd be happy to help you book a consultation! We offer:\n\n• Video Consultation: KES 2,000-5,000\n• In-Person Visit: KES 3,000-6,000\n• Phone Consultation: KES 1,500-3,000\n\nYou can book directly on our Consultation page, or I can guide you there now. Would you like me to take you to the booking form?";
+            }
+            
+            // Check for cost
+            if (aiKnowledge.cost.some(word => msg.includes(word))) {
+                return "We understand that cost is an important consideration. Here's a quick overview:\n\n• Consultations: KES 1,500 - 6,000\n• Lab Tests: KES 5,000 - 40,000\n• Chemotherapy: From KES 8,000 per cycle\n\nWe accept NHIF and offer flexible payment plans. Our team can discuss financial assistance options during your consultation.";
+            }
+            
+            // Check for doctors
+            if (aiKnowledge.doctors.some(word => msg.includes(word))) {
+                return "Our dedicated team includes:\n\n• Dr. Paul Gwako - Chief Oncologist & Medical Director (12+ years experience)\n• Dr. Vyionnah Achieng - Oncology Lab Specialist (8+ years experience)\n• Dr. James Ochieng - Clinical Oncologist (6+ years experience)\n\nAll our doctors are committed to compassionate, patient-centered care. Would you like to book a consultation with any of them?";
+            }
+            
+            // Default response
+            return "Thank you for reaching out. I'm here to help with questions about our cancer care services, booking consultations, understanding treatment options, or finding emotional support. Could you tell me more about what you're looking for? You can also call us directly at +254 704 265 586 or visit our Consultation page to book an appointment.";
+        }
+
+        function addMessageToChat(content, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `ai-message ${sender}`;
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.innerHTML = sender === 'bot' ? '<i class="fas fa-robot"></i>' : '<i class="fas fa-user"></i>';
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = content;
+            
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(contentDiv);
+            aiChatMessages.appendChild(messageDiv);
+            aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+        }
+
+        function addQuickActions() {
+            const existingActions = aiChatMessages.querySelector('.ai-quick-actions');
+            if (existingActions) existingActions.remove();
+            
+            const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'ai-quick-actions';
+            
+            const quickActions = [
+                { text: 'Book Consultation', query: 'I want to book a consultation' },
+                { text: 'Our Doctors', query: 'Tell me about your doctors' },
+                { text: 'Treatment Costs', query: 'What are the costs?' },
+                { text: 'Emotional Support', query: 'I need emotional support' }
+            ];
+            
+            quickActions.forEach(action => {
+                const btn = document.createElement('button');
+                btn.className = 'ai-quick-btn';
+                btn.textContent = action.text;
+                btn.addEventListener('click', () => {
+                    addMessageToChat(action.query, 'user');
+                    const response = getAIResponse(action.query);
+                    setTimeout(() => addMessageToChat(response, 'bot'), 600);
+                });
+                actionsDiv.appendChild(btn);
+            });
+            
+            aiChatMessages.appendChild(actionsDiv);
+        }
+
+        function sendMessage() {
+            const message = aiChatInput.value.trim();
+            if (!message) return;
+            
+            addMessageToChat(message, 'user');
+            aiChatInput.value = '';
+            
+            // Show typing indicator
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'ai-message bot';
+            typingDiv.innerHTML = '<div class="message-avatar"><i class="fas fa-robot"></i></div><div class="message-content"><div class="ai-typing-indicator"><span></span><span></span><span></span></div></div>';
+            aiChatMessages.appendChild(typingDiv);
+            aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+            
+            // Simulate AI response delay
+            setTimeout(() => {
+                typingDiv.remove();
+                const response = getAIResponse(message);
+                addMessageToChat(response, 'bot');
+                addQuickActions();
+            }, 1000 + Math.random() * 1000);
+        }
+
+        if (aiToggleBtn && aiChatbotContainer) {
+            aiToggleBtn.addEventListener('click', () => {
+                isAiOpen = !isAiOpen;
+                aiChatbotContainer.classList.toggle('active', isAiOpen);
+                if (isAiOpen) {
+                    aiChatInput.focus();
+                }
+            });
+        }
+
+        if (aiChatbotClose) {
+            aiChatbotClose.addEventListener('click', () => {
+                isAiOpen = false;
+                aiChatbotContainer.classList.remove('active');
+            });
+        }
+
+        if (aiChatSend) {
+            aiChatSend.addEventListener('click', sendMessage);
+        }
+
+        if (aiChatInput) {
+            aiChatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendMessage();
+            });
+        }
+
+        // Initialize chatbot with welcome message
+        function initChatbot() {
+            if (aiChatMessages && aiChatMessages.children.length === 0) {
+                addMessageToChat("Hello! I'm Nosim AI Care Assistant 🤖💜\n\nI'm here to support you 24/7. You can ask me about:\n• Our doctors and services\n• Booking consultations\n• Understanding cancer care\n• Emotional support resources\n• Treatment costs and insurance\n\nHow can I help you today?", 'bot');
+                addQuickActions();
+            }
+        }
+        initChatbot();
+
+        // ============ JOURNEY GUIDE (Tier 2) ============
+        const journeyModalOverlay = document.getElementById('journeyModalOverlay');
+        const journeyModal = document.getElementById('journeyModal');
+        const closeJourneyModal = document.getElementById('closeJourneyModal');
+        let journeyData = { role: null, concern: null };
+
+        function openJourneyGuide() {
+            if (journeyModalOverlay) {
+                journeyModalOverlay.classList.add('active');
+                resetJourney();
+            }
+        }
+
+        function closeJourneyGuide() {
+            if (journeyModalOverlay) {
+                journeyModalOverlay.classList.remove('active');
+            }
+        }
+
+        function resetJourney() {
+            journeyData = { role: null, concern: null };
+            document.getElementById('journeyStep1').style.display = 'block';
+            document.getElementById('journeyStep2').style.display = 'none';
+            document.getElementById('journeyResult').classList.remove('active');
+            document.getElementById('journeyBackBtn').style.display = 'none';
+            document.querySelectorAll('.journey-option').forEach(opt => opt.classList.remove('selected'));
+        }
+
+        function journeyGoBack() {
+            if (journeyData.concern) {
+                journeyData.concern = null;
+                document.getElementById('journeyStep2').style.display = 'none';
+                document.getElementById('journeyStep1').style.display = 'block';
+                document.getElementById('journeyResult').classList.remove('active');
+                document.getElementById('journeyBackBtn').style.display = 'none';
+                document.querySelectorAll('#journeyStep2 .journey-option').forEach(opt => opt.classList.remove('selected'));
+            }
+        }
+
+        function generateJourneyResult() {
+            const resultDiv = document.getElementById('journeyResult');
+            let title, content, ctaPage, ctaText;
+            
+            if (journeyData.role === 'patient' && journeyData.concern === 'diagnosis') {
+                title = 'Understanding Your Diagnosis';
+                content = 'We recommend an In-Person Consultation with Dr. Paul Gwako. He will walk you through your diagnosis step-by-step, with compassion and clarity. Dr. Vyionnah can also review your lab results with you.';
+                ctaPage = 'consultation';
+                ctaText = 'Book Your Consultation Now';
+            } else if (journeyData.role === 'patient' && journeyData.concern === 'treatment') {
+                title = 'Exploring Treatment Options';
+                content = 'Dr. Paul Gwako and Dr. James Ochieng will create a personalized treatment plan for you. We offer chemotherapy, radiotherapy planning, and surgical referrals, all coordinated with supportive care.';
+                ctaPage = 'services';
+                ctaText = 'View Our Treatment Services';
+            } else if (journeyData.role === 'caregiver' || journeyData.concern === 'support') {
+                title = 'Support for You and Your Family';
+                content = 'Caregiving is a journey of love. We offer family counseling, caregiver support groups, and resources to help you care for your loved one while caring for yourself.';
+                ctaPage = 'services';
+                ctaText = 'Explore Support Services';
+            } else if (journeyData.concern === 'prevention' || journeyData.role === 'community') {
+                title = 'Prevention & Community Health';
+                content = 'We offer cancer screening packages and community outreach programs. Early detection saves lives. Contact us to learn about our screening services and upcoming community events.';
+                ctaPage = 'consultation';
+                ctaText = 'Inquire About Screening';
+            } else {
+                title = 'Your Personalized Path';
+                content = 'Based on your responses, we recommend scheduling a consultation with Dr. Paul Gwako. He will provide a comprehensive assessment and guide you to the right care pathway.';
+                ctaPage = 'consultation';
+                ctaText = 'Book Your Consultation';
+            }
+            
+            resultDiv.innerHTML = `
+                <h4 style="color: var(--ai-purple); margin-bottom: 12px;"><i class="fas fa-compass"></i> ${title}</h4>
+                <p style="font-size: 0.9rem;">${content}</p>
+                <a href="javascript:void(0)" class="btn btn-ai nav-link" data-page="${ctaPage}" style="margin-top: 16px;" onclick="closeJourneyGuide(); switchPage('${ctaPage}');">
+                    <i class="fas fa-arrow-right"></i> ${ctaText}
+                </a>
+                <p style="margin-top: 12px; font-size: 0.8rem; color: var(--text-light);">Or call us: <a href="tel:+254704265586" style="color: var(--deep-red);">+254 704 265 586</a></p>
+            `;
+            resultDiv.classList.add('active');
+        }
+
+        if (journeyModalOverlay && closeJourneyModal) {
+            closeJourneyModal.addEventListener('click', closeJourneyGuide);
+            journeyModalOverlay.addEventListener('click', (e) => {
+                if (e.target === journeyModalOverlay) closeJourneyGuide();
+            });
+        }
+
+        // Journey option selection
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('journey-option')) {
+                const journeyType = e.target.dataset.journey;
+                const value = e.target.dataset.value;
+                
+                // Highlight selection
+                e.target.parentElement.querySelectorAll('.journey-option').forEach(opt => opt.classList.remove('selected'));
+                e.target.classList.add('selected');
+                
+                if (journeyType === 'role') {
+                    journeyData.role = value;
+                    document.getElementById('journeyStep1').style.display = 'none';
+                    document.getElementById('journeyStep2').style.display = 'block';
+                    document.getElementById('journeyBackBtn').style.display = 'inline-flex';
+                } else if (journeyType === 'concern') {
+                    journeyData.concern = value;
+                    document.getElementById('journeyStep2').style.display = 'none';
+                    generateJourneyResult();
+                }
+            }
+        });
+
+        // ============ AUDIO NARRATION (Tier 2) ============
+        let currentAudio = null;
+        let currentAudioBtn = null;
+
+        function toggleAudioNarration(btn, text) {
+            // If there's an active audio playing, stop it
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+                if (currentAudioBtn) {
+                    currentAudioBtn.classList.remove('playing');
+                    currentAudioBtn.querySelector('i').className = 'fas fa-headphones';
+                    currentAudioBtn.innerHTML = '<i class="fas fa-headphones"></i> ' + currentAudioBtn.textContent.trim().replace('Stop', 'Listen');
+                }
+            }
+            
+            // If clicking the same button that was playing, just stop
+            if (currentAudioBtn === btn) {
+                currentAudioBtn = null;
+                return;
+            }
+            
+            // Start new narration
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.lang = 'en-US';
+            
+            // Find a female voice if available
+            const voices = speechSynthesis.getVoices();
+            const femaleVoice = voices.find(voice => voice.name.includes('Female') || voice.name.includes('Samantha'));
+            if (femaleVoice) utterance.voice = femaleVoice;
+            
+            currentAudio = utterance;
+            currentAudioBtn = btn;
+            btn.classList.add('playing');
+            btn.innerHTML = '<i class="fas fa-stop"></i> Stop';
+            
+            utterance.onend = () => {
+                btn.classList.remove('playing');
+                btn.innerHTML = '<i class="fas fa-headphones"></i> Listen to Story';
+                currentAudio = null;
+                currentAudioBtn = null;
+            };
+            
+            speechSynthesis.speak(utterance);
+        }
+
+        // Load voices
+        if ('speechSynthesis' in window) {
+            speechSynthesis.getVoices();
+            speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+        }
+
+        // ============ FAQ TOGGLE ============
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.querySelector('.faq-question')?.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // ============ FORMS ============
+        const bookingForm = document.getElementById('bookingFormElement');
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you! Our care team will contact you within 24 hours to confirm your appointment with Dr. Paul Gwako or the requested specialist.');
+                bookingForm.reset();
+            });
+        }
+
+        const partnershipForm = document.getElementById('partnershipForm');
+        if (partnershipForm) {
+            partnershipForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your partnership interest. Our team will contact you within 48 hours.');
+                partnershipForm.reset();
+            });
+        }
+
+        // Date min
+        const dateInput = document.getElementById('bookingDate');
+        if (dateInput) {
+            dateInput.min = new Date().toISOString().split('T')[0];
+        }
+
+        // Scroll to form
+        document.querySelectorAll('.scroll-to-form').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchPage('consultation');
+                setTimeout(() => {
+                    document.getElementById('bookingForm')?.scrollIntoView({ behavior: 'smooth' });
+                }, 300);
+            });
+        });
+
+        // Blog filtering
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const blogCards = document.querySelectorAll('.blog-card');
+        if (categoryBtns.length) {
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const category = this.dataset.category;
+                    blogCards.forEach(card => {
+                        if (category === 'all' || card.dataset.category === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        // ============ WHATSAPP WIDGET ============
+        // (Kept simple - main button already links to WhatsApp)
+
+        // Prevent body scroll when menu is open
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMenu();
+                closeJourneyGuide();
+                if (isAiOpen) {
+                    isAiOpen = false;
+                    aiChatbotContainer.classList.remove('active');
+                }
+            }
+        });
+
+        console.log('Nosim Medical Centre - AI Features Active ✅');
+        console.log('Tier 1: AI Chatbot | Dynamic Content');
+        console.log('Tier 2: Journey Guide | Audio Narration');
+        console.log('Team: Dr. Paul Gwako (Chief Oncologist) | Dr. Vyionnah (Lab Specialist) | Dr. James Ochieng (Clinical Oncologist)');
+    </script>
+</body>
+</html>
